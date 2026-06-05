@@ -26,7 +26,12 @@
   width: 100%;
   min-height: min(720px, 92vh);
   background-color: var(--bibi-beige, #F5F0E8);
-  overflow: hidden;
+  /* `overflow: visible` so the Brand / Model / Year dropdown panels
+     (which hang below the filter bar) are not clipped at the hero
+     bottom edge. The full-bleed `.heroBackdrop` already has its own
+     overflow:hidden so the backdrop photo still stays inside the
+     hero frame. */
+  overflow: visible;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -284,6 +289,13 @@
   position: relative;
   height: 100%;
   display: flex;
+}
+/* When this cell's dropdown is open, lift the whole wrap above its
+   siblings so the absolutely-positioned panel below it can't be
+   covered by adjacent filter cells (Brand was hiding behind Model). */
+.filterCellWrap:has(.dropdownPanel),
+.filterCellWrap:has(.filterCellOpen) {
+  z-index: 50;
 }
 .filterCell {
   flex: 1 1 0;

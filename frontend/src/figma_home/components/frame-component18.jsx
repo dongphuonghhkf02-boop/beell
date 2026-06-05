@@ -13,10 +13,10 @@ const API_URL = process.env.REACT_APP_BACKEND_URL || "";
 // changes anything in /admin/info → Hero Banner.
 const ORIGINAL_HERO = {
   enabled: true,
-  eyebrow_en: "germany | europe",
-  eyebrow_ru: "Германия | Европа",
-  title_line1_en: "From Germany.",
-  title_line1_ru: "Из Германии.",
+  eyebrow_en: "europe",
+  eyebrow_ru: "Европа",
+  title_line1_en: "From Europe.",
+  title_line1_ru: "Из Европы.",
   title_line2_en: "To your",
   title_line2_ru: "Прямо к вашему",
   title_line3_en: "driveway.",
@@ -278,7 +278,7 @@ const FrameComponent18 = ({ className = "" }) => {
   // ── Year options: the catalog has no per-year availability endpoint, so
   //    we keep the static list (last 30 years) and treat all as available.
   const yearOptions = useMemo(() => {
-    const anyYear = { name: isRu ? "Любой год" : "Any Year", isAnyOption: true, available: true, count: null };
+    const anyYear = { name: isRu ? "Все годы" : "Any Year", isAnyOption: true, available: true, count: null };
     return [anyYear, ...YEARS.map((y) => ({ name: String(y), available: true, count: null }))];
   }, [isRu]);
 
@@ -291,7 +291,7 @@ const FrameComponent18 = ({ className = "" }) => {
     if (model && model !== "Any Model" && model !== "Все модели") {
       params.set("model", model);
     }
-    if (year && year !== "Any Year" && year !== "Любой год") {
+    if (year && year !== "Any Year" && year !== "Все годы" && year !== "Любой год") {
       params.set("year_min", year);
       params.set("year_max", year);
     }
@@ -412,13 +412,13 @@ const FrameComponent18 = ({ className = "" }) => {
               />
               <div className={styles.filterDivider} />
               <Dropdown
-                label={isRu ? "Любой год" : "Any year"}
+                label={isRu ? "Год" : "Year"}
                 value={year}
                 options={yearOptions}
                 isOpen={openMenu === "year"}
                 onToggle={() => toggle("year")}
                 onSelect={(v) => {
-                  setYear(v === "Any Year" || v === "Любой год" ? "" : v);
+                  setYear(v === "Any Year" || v === "Все годы" || v === "Любой год" ? "" : v);
                   setOpenMenu(null);
                 }}
               />
@@ -428,7 +428,7 @@ const FrameComponent18 = ({ className = "" }) => {
                 onClick={onFind}
                 data-testid="home-hero-filter-submit"
               >
-                {isRu ? "НАЙДЕН АВТОМОБИЛЬ" : "FIND A CAR"}
+                {isRu ? "ПОДОБРАТЬ АВТОМОБИЛЬ" : "FIND A CAR"}
               </button>
             </div>
           </div>
