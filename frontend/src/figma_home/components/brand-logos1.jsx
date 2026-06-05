@@ -59,14 +59,14 @@ const BrandLogos1 = ({ className = "" }) => {
   const isRu = lang === "ru";
   const T = isRu
     ? {
-        title: "Самые популярные бренды",
+        title: "Популярные бренды",
         more: "другие бренды +",
         collapse: "свернуть",
         allBrands: "все бренды →",
         browse: (n) => `Перейти к ${n}`,
       }
     : {
-        title: "most popular brands",
+        title: "popular brands",
         more: "other brands +",
         collapse: "collapse",
         allBrands: "all brands →",

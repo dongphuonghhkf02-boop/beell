@@ -7,15 +7,32 @@ import { useLang } from "../../i18n";
 import styles from "./frame-component22.module.css";
 
 /**
- * "Calculate a car yourself" welcome-page block.
+ * "Calculate yourself" block — REDESIGN (June 2026).
  *
- * The VIN/lot search input now has a typeahead dropdown identical to the one
- * in the public header: as the user types ≥ 2 chars, we hit
- * `/api/public/search/suggest` (BidMotors live + stale fallback) and render
- * mini-cards. Clicking any card navigates straight to /cars/<VIN> — the
- * canonical SingleCarPage. Submitting the form without picking a suggestion
- * falls back to /vin/<query> for the full lookup chain. Empty input still
- * routes to /calculator as before.
+ * Goal: completely recomposed vs. the previous Figma frame (centred title +
+ * Ford-pickup square photo on the LEFT, form on the RIGHT). The new layout:
+ *
+ *   ┌──────────────────────────────────────────────────────────────┐
+ *   │ thin navy outer ring (24px)                                  │
+ *   │ ┌──────────────────────────────────────────────────────────┐ │
+ *   │ │ cream inner card                                          │ │
+ *   │ │                                                            │ │
+ *   │ │ ┌────────────────────┐  ┌────────────────────────────────┐│ │
+ *   │ │ │ FORM (left, 55%)   │  │ CAR PHOTO (right, 45%)         ││ │
+ *   │ │ │  • eyebrow chip    │  │  • luxury sedan, breaks out    ││ │
+ *   │ │ │  • title (left)    │  │    of card with rounded corners││ │
+ *   │ │ │  • subtitle        │  │  • floating amber "ALL-IN €"   ││ │
+ *   │ │ │  • VIN input       │  │    badge in top-right          ││ │
+ *   │ │ │  • [CALC] [Catalog]│  │  • subtle corner glyphs        ││ │
+ *   │ │ │  • trust badges    │  │                                 ││ │
+ *   │ │ └────────────────────┘  └────────────────────────────────┘│ │
+ *   │ └──────────────────────────────────────────────────────────┘ │
+ *   └──────────────────────────────────────────────────────────────┘
+ *
+ * Behavioural contract is UNCHANGED:
+ *   - empty submit → /calculator (the calculator page)
+ *   - non-empty submit → /vin/<query>
+ *   - VinSearchDropdown typeahead identical to header
  */
 const FrameComponent22 = ({ className = "" }) => {
   const navigate = useNavigate();
@@ -26,24 +43,36 @@ const FrameComponent22 = ({ className = "" }) => {
 
   const T = isRu
     ? {
-        line1: "Рассчитайте автомобиль самостоятельно",
-        line2: "с гарантированной ценой",
-        fromUsaKorea: "Из Европы",
-        searchPlaceholder: "Поиск по VIN или номеру партии",
+        eyebrow: "ИТОГ В ЕВРО",
+        line1: "Точная цена",
+        line2: "за минуту",
+        subtitle: "Введите VIN или номер лота — мы рассчитаем доставку, таможню и регистрацию.",
+        sourceLabel: "Из Европы",
+        searchPlaceholder: "VIN или номер лота",
         searchAria: "Поиск по VIN или номеру партии",
-        calculate: "РАССЧИТАТЬ",
-        allCatalog: "весь каталог +",
-        truckAlt: "Форд пикап",
+        calculate: "Рассчитать",
+        allCatalog: "Весь каталог",
+        trust1: "Цена под ключ",
+        trust2: "Без скрытых комиссий",
+        trust3: "Расчёт за минуту",
+        badge: "ВКЛ. ВСЕ СБОРЫ",
+        carAlt: "Mercedes-Benz S-Class",
       }
     : {
-        line1: "Calculate a car yourself",
-        line2: "with a price guarantee",
-        fromUsaKorea: "From Europe",
-        searchPlaceholder: "Search by VIN or lot number",
+        eyebrow: "ALL-IN EUR",
+        line1: "Exact price",
+        line2: "in a minute",
+        subtitle: "Enter a VIN or lot number — we'll work out the transport, customs and registration.",
+        sourceLabel: "From Europe",
+        searchPlaceholder: "VIN or lot number",
         searchAria: "Search by VIN or lot number",
-        calculate: "CALCULATE",
-        allCatalog: "all catalog +",
-        truckAlt: "Ford pickup truck",
+        calculate: "Calculate",
+        allCatalog: "Full catalog",
+        trust1: "Turnkey price",
+        trust2: "No hidden fees",
+        trust3: "1-minute estimate",
+        badge: "INCLUDES ALL FEES",
+        carAlt: "Mercedes-Benz S-Class",
       };
 
   const handleSubmit = (e) => {
@@ -60,47 +89,47 @@ const FrameComponent22 = ({ className = "" }) => {
 
   const [gridRef, gridInView] = useInView();
 
-  return (
-    <section className={[styles.rectangleParent, className].join(" ")}>
-      <div className={styles.calculate}>
-        {/* Two-line title — both lines animate with a continuous left→right
-            character cascade. Line 2 starts after Line 1's last char + a tiny
-            extra delay so the diagonal wave never visually "resets". */}
-        <h2 className={styles.calculateACar}>
-          <AnimatedHeading
-            as="span"
-            className={styles.calculateLine1}
-            text={T.line1}
-          />
-          <AnimatedHeading
-            as="span"
-            className={styles.withAPrice}
-            text={T.line2}
-            baseDelay={T.line1.replace(/\s/g, "").length * 28}
-          />
-        </h2>
+  // Reliable luxury-sedan photo (Unsplash CDN) — falls back to the legacy
+  // figma asset if the network image fails.
+  const PRIMARY_IMG = "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1400&q=80";
+  const FALLBACK_IMG = "/figma/image-93@2x.webp";
 
+  return (
+    <section className={[styles.rectangleParent, className].join(" ")} data-testid="calculate-yourself">
+      <div className={styles.calculate}>
         <div
           ref={gridRef}
           className={`${styles.calcGrid} ${gridInView ? "is-visible" : ""}`}
         >
-          <div className={`${styles.imageBox} reveal reveal--fade-up`} style={{ animationDelay: "0ms" }}>
-            <img
-              className={styles.image93Icon}
-              loading="lazy"
-              alt={T.truckAlt}
-              src="/figma/image-93@2x.webp"
-            />
-          </div>
-
+          {/* ────────── LEFT — copy + form ────────── */}
           <div
-            className={styles.calcRight}
+            className={styles.calcLeft}
             data-stagger="80"
-            style={{ "--stagger-step": "140ms" }}
+            style={{ "--stagger-step": "120ms" }}
           >
-            <h3 className={styles.fromTheUsaContainer}>
-              {T.fromUsaKorea}
-            </h3>
+            <span className={styles.eyebrow} data-testid="calc-eyebrow">
+              <span className={styles.eyebrowDot} aria-hidden="true" />
+              {T.eyebrow}
+            </span>
+
+            <h2 className={styles.calculateACar}>
+              <AnimatedHeading
+                as="span"
+                className={styles.calculateLine1}
+                text={T.line1}
+              />
+              <AnimatedHeading
+                as="span"
+                className={styles.withAPrice}
+                text={T.line2}
+                baseDelay={T.line1.replace(/\s/g, "").length * 28}
+              />
+            </h2>
+
+            <p className={styles.subtitle}>
+              <span className={styles.sourcePill}>{T.sourceLabel}</span>
+              <span>{T.subtitle}</span>
+            </p>
 
             <form
               className={styles.searchForm}
@@ -134,14 +163,61 @@ const FrameComponent22 = ({ className = "" }) => {
                 />
               </div>
 
-              <button type="submit" className={styles.calcCta}>
-                {T.calculate}
-              </button>
+              <div className={styles.ctaRow}>
+                <button type="submit" className={styles.calcCta} data-testid="welcome-vin-submit">
+                  {T.calculate}
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+                <Link to="/catalog" className={styles.allCatalog} data-testid="welcome-all-catalog">
+                  {T.allCatalog}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </Link>
+              </div>
             </form>
 
-            <Link to="/catalog" className={styles.allCatalog}>
-              {T.allCatalog}
-            </Link>
+            <ul className={styles.trustList} aria-label="benefits">
+              {[T.trust1, T.trust2, T.trust3].map((tt) => (
+                <li key={tt} className={styles.trustItem}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m5 12 5 5L20 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>{tt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* ────────── RIGHT — car photo + floating badge ────────── */}
+          <div className={`${styles.imageBox} reveal reveal--fade-up`} style={{ animationDelay: "0ms" }}>
+            <div className={styles.imageInner}>
+              <img
+                className={styles.image93Icon}
+                loading="lazy"
+                alt={T.carAlt}
+                src={PRIMARY_IMG}
+                onError={(e) => {
+                  if (!e.currentTarget.dataset.fallback) {
+                    e.currentTarget.dataset.fallback = "1";
+                    e.currentTarget.src = FALLBACK_IMG;
+                  }
+                }}
+              />
+              <span className={styles.imageGlow} aria-hidden="true" />
+              {/* Decorative corner glyphs — quiet brand accent */}
+              <span className={`${styles.cornerTick} ${styles.cornerTickTL}`} aria-hidden="true" />
+              <span className={`${styles.cornerTick} ${styles.cornerTickBR}`} aria-hidden="true" />
+
+              {/* Floating amber "ALL-IN" badge */}
+              <div className={styles.priceBadge} data-testid="calc-price-badge">
+                <span className={styles.priceBadgeLabel}>{T.badge}</span>
+                <span className={styles.priceBadgeValue}>€ <span className={styles.priceBadgeDots}>•••</span></span>
+                <span className={styles.priceBadgeHint}>{isRu ? "Введите VIN →" : "Enter VIN →"}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

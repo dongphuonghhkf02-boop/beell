@@ -73,7 +73,7 @@ export default function MostPopularBrandsBlock() {
                 textTransform: 'uppercase',
               }}
             >
-              most popular brands
+              popular brands
             </h2>
           </div>
 

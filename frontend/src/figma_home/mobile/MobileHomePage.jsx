@@ -92,7 +92,7 @@ const I18N = {
     searchForCars: 'Source cars',
     fromAmericaAndKorea: 'from across Europe',
     searchForCarsFromAmericaKorea: 'Source cars from Europe via mail.de',
-    mostPopularBrands: 'Most popular brands',
+    mostPopularBrands: 'Popular brands',
     otherBrandsPlus: 'Other brands +',
     hideBrandsMinus: 'Hide brands −',
     topVehiclesDeals: 'Top vehicles deals',
@@ -183,7 +183,7 @@ const I18N = {
     searchForCars: 'Выбор автомобилей',
     fromAmericaAndKorea: 'из Европы',
     searchForCarsFromAmericaKorea: 'Подбор авто из Европы через mail.de',
-    mostPopularBrands: 'Самые популярные бренды',
+    mostPopularBrands: 'Популярные бренды',
     otherBrandsPlus: 'Другие бренды +',
     hideBrandsMinus: 'Скрыть знаки −',
     topVehiclesDeals: 'Лучшие предложения автомобилей',
@@ -1693,7 +1693,7 @@ function MobileSearchFromAmericaKorea({ t }) {
             marginBottom: 22,
           }}
         >
-          {t?.mostPopularBrands || 'Most popular brands'}
+          {t?.mostPopularBrands || 'Popular brands'}
         </div>
 
         {/* Brand grid (3 cols, dividers via outer top+left and per-cell bottom+right) */}
