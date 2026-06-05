@@ -15,12 +15,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const BRANDS = [
-  { src: '/figma/pngwing-com-4-1@2x.webp', alt: 'Audi',    slug: 'Audi'    },
-  { src: '/figma/pngwing-com-3-1@2x.webp', alt: 'BMW',     slug: 'BMW'     },
-  { src: '/figma/pngwing-com-5-1@2x.webp', alt: 'Jeep',    slug: 'Jeep'    },
-  { src: '/figma/pngwing-com-1-1@2x.webp', alt: 'Toyota',  slug: 'Toyota'  },
-  { src: '/figma/pngwing-com-1@2x.webp',   alt: 'Ford',    slug: 'Ford'    },
-  { src: '/figma/pngwing-com-6-1@2x.webp', alt: 'Hyundai', slug: 'Hyundai' },
+  { src: '/figma/brands/mercedes.webp',   alt: 'Mercedes-Benz', slug: 'Mercedes-Benz' },
+  { src: '/figma/brands/jeep.webp',       alt: 'Jeep',          slug: 'Jeep'          },
+  { src: '/figma/brands/toyota.webp',     alt: 'Toyota',        slug: 'Toyota'        },
+  { src: '/figma/brands/bmw.webp',        alt: 'BMW',           slug: 'BMW'           },
+  { src: '/figma/brands/hyundai.webp',    alt: 'Hyundai',       slug: 'Hyundai'       },
+  { src: '/figma/brands/volkswagen.webp', alt: 'Volkswagen',    slug: 'Volkswagen'    },
 ];
 
 export default function MostPopularBrandsBlock() {

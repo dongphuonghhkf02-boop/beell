@@ -121,8 +121,8 @@ function MapAndInfo({ t }) {
 
         <div className="bibi-contacts__info-block">
           <span className="bibi-contacts__label">{t.emailLabel}</span>
-          <a className="bibi-contacts__email" href="mailto:hello@bibicars.bg">
-            hello@bibicars.bg
+          <a className="bibi-contacts__email" href="mailto:info@dm-auto.bg">
+            info@dm-auto.bg
           </a>
         </div>
       </div>

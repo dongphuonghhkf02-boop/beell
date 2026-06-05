@@ -1,34 +1,58 @@
 /**
- * BrandLogos1 — "Source cars from Germany and Europe / Most popular brands".
+ * BrandLogos1 — "Most popular brands" with progressive disclosure.
  *
- * • Shows the 6 most popular European brands (BMW, Mercedes, Audi, Porsche,
- *   Volkswagen, Volvo). The expanding "show more / hide" grid was removed
- *   (June 2026) — power users go to the full catalog filter via the
- *   "OTHER BRANDS +" link below the grid which jumps straight to `/catalog`.
- * • Each brand card links to the catalogue PRE-FILTERED by that make
- *   (`/catalog?make=Audi`). `CatalogPage` reads the `make` query param on
- *   first mount (see CatalogPage.jsx initialFilters) and seeds
- *   `filters.brand` so the user lands directly on filtered results.
+ *   • DEFAULT row 1 (6 logos): Mercedes-Benz · Jeep · Toyota · BMW ·
+ *     Hyundai · Volkswagen
+ *   • Click "OTHER BRANDS +" → reveals row 2 (Audi · Ford · Honda · Kia ·
+ *     Lexus · Mazda) with a smooth height + opacity transition.
+ *   • Click again → reveals row 3 (Nissan · Porsche · Tesla · Chevrolet ·
+ *     Dodge · Cadillac).
+ *   • A small "← collapse" link appears after the first expand so the
+ *     user can fold rows back. When all 18 are visible the toggle
+ *     becomes "ALL BRANDS →" and links to `/catalog` for the full filter.
+ *   • Each card links to /catalog?make=<Make> with proper-case so the
+ *     CatalogPage filter chip pre-selects on first render.
+ *
+ *   Design tweak vs. previous build: rows separated by a thin amber
+ *   gradient hairline + brand name fades in under the logo on hover.
  */
-import { useMemo } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../../i18n";
 import useInView from "../../components/useInView";
 import styles from "./brand-logos1.module.css";
 
-/* The default 6 — pinned to match the original Figma export */
-const FEATURED_SLUGS = ["audi", "bmw", "jeep", "toyota", "ford", "hyundai"];
-
-/* Brand metadata for the 6 popular cards. Logo files are self-hosted under
-   /figma/brands/<slug>.webp — the catalog filter uses the slug too. */
-const POPULAR_BRANDS = [
-  { slug: "audi",    name: "Audi" },
-  { slug: "bmw",     name: "BMW" },
-  { slug: "jeep",    name: "Jeep" },
-  { slug: "toyota",  name: "Toyota" },
-  { slug: "ford",    name: "Ford" },
-  { slug: "hyundai", name: "Hyundai" },
-].map((b) => ({ ...b, src: `/figma/brands/${b.slug}.webp` }));
+/* Brand metadata. `name` matches the API canonical casing so
+   /catalog?make=<name> pre-selects the chip on CatalogPage. */
+const BRAND_TIERS = [
+  // Tier 1 — default visible
+  [
+    { slug: "mercedes",   name: "Mercedes-Benz", label: "Mercedes" },
+    { slug: "jeep",       name: "Jeep" },
+    { slug: "toyota",     name: "Toyota" },
+    { slug: "bmw",        name: "BMW" },
+    { slug: "hyundai",    name: "Hyundai" },
+    { slug: "volkswagen", name: "Volkswagen", label: "VW" },
+  ],
+  // Tier 2 — revealed after first expand
+  [
+    { slug: "audi",   name: "Audi" },
+    { slug: "ford",   name: "Ford" },
+    { slug: "honda",  name: "Honda" },
+    { slug: "kia",    name: "Kia" },
+    { slug: "lexus",  name: "Lexus" },
+    { slug: "mazda",  name: "Mazda" },
+  ],
+  // Tier 3 — revealed after second expand
+  [
+    { slug: "nissan",    name: "Nissan" },
+    { slug: "porsche",   name: "Porsche" },
+    { slug: "tesla",     name: "Tesla" },
+    { slug: "chevrolet", name: "Chevrolet" },
+    { slug: "dodge",     name: "Dodge" },
+    { slug: "cadillac",  name: "Cadillac" },
+  ],
+].map((tier) => tier.map((b) => ({ ...b, src: `/figma/brands/${b.slug}.webp` })));
 
 const BrandLogos1 = ({ className = "" }) => {
   const { lang } = useLang();
@@ -36,82 +60,133 @@ const BrandLogos1 = ({ className = "" }) => {
   const T = isRu
     ? {
         title: "Самые популярные бренды",
-        otherBrands: "другие бренды +",
+        more: "другие бренды +",
+        collapse: "свернуть",
+        allBrands: "все бренды →",
         browse: (n) => `Перейти к ${n}`,
       }
     : {
         title: "most popular brands",
-        otherBrands: "other brands +",
+        more: "other brands +",
+        collapse: "collapse",
+        allBrands: "all brands →",
         browse: (n) => `Browse ${n}`,
       };
 
-  /* Static, popular-only list. Memo kept for parity with previous implementation. */
-  const ordered = useMemo(() => POPULAR_BRANDS, []);
+  // Tier expansion: 1 → only default row, 2 → +tier 2, 3 → all 3 tiers.
+  const [tier, setTier] = useState(1);
+  const visibleTiers = useMemo(() => BRAND_TIERS.slice(0, tier), [tier]);
 
-  // Viewport observer for the whole brands section — flips `inView`
-  // the first time the grid scrolls into view, triggering the 6-logo cascade.
+  // Reveal-on-scroll cascade
   const [sectionRef, inView] = useInView();
 
+  // After the user expands, scroll the newly-revealed row into view smoothly.
+  const containerRef = useRef(null);
+  const prevTier = useRef(tier);
+  useEffect(() => {
+    if (tier > prevTier.current && containerRef.current) {
+      // Defer to next frame so the new row is in the DOM before scrolling.
+      requestAnimationFrame(() => {
+        const rows = containerRef.current.querySelectorAll(`.${styles.brandsGrid}`);
+        const last = rows[rows.length - 1];
+        if (last) last.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    }
+    prevTier.current = tier;
+  }, [tier]);
+
+  const handleToggleClick = (e) => {
+    if (tier < BRAND_TIERS.length) {
+      e.preventDefault();
+      setTier((v) => Math.min(v + 1, BRAND_TIERS.length));
+    }
+    // When all tiers visible — fall through to <Link> default and navigate to /catalog.
+  };
+
   return (
-    <section ref={sectionRef} className={[styles.brandLogos, className, inView ? "is-visible" : ""].join(" ")}>
+    <section
+      ref={sectionRef}
+      className={[styles.brandLogos, className, inView ? "is-visible" : ""].join(" ")}
+    >
       <div className={styles.popularBrands}>
-        <div className={styles.rectangleParent}>
+        <div className={styles.rectangleParent} ref={containerRef}>
           <div className={styles.brandsHeader}>
             <h2 className={styles.mostPopularBrands}>{T.title}</h2>
+            <span className={styles.titleAccent} aria-hidden="true" />
           </div>
 
-          {/* Brands grid — single row of 6 popular makes.
-              Each item slides up + fades in with a 140 ms stagger so
-              the cascade reads as STRICT left→right (matches the hero
-              "FROM AUCTION TO KEYS" reveal timing). The `brandReveal`
-              CSS class lives in the module so the animation only
-              triggers when the section's `.is-visible` is set by
-              IntersectionObserver. */}
-          <div className={styles.brandsGrid}>
-            {ordered.map((b, i) => (
-              <Link
-                // Pass proper-case make (Audi, BMW, …) — CatalogPage's
-                // brand chip / API both expect canonical casing, which
-                // also aligns with the case-insensitive dedup in
-                // /api/public/brands (PHASE B4).
-                to={`/catalog?make=${encodeURIComponent(b.name)}`}
-                key={b.slug}
-                className={`${styles.brandItem} ${styles.brandReveal}`}
-                aria-label={T.browse(b.name)}
-                data-testid={`brand-logo-${b.slug}`}
-                data-row={0}
-                style={{ animationDelay: `${300 + i * 140}ms` }}
-              >
-                <img
-                  className={styles.brandLogo}
-                  src={b.src}
-                  alt={b.name}
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                    if (e.currentTarget.nextSibling) {
-                      e.currentTarget.nextSibling.style.display = "inline";
-                    }
-                  }}
-                />
-                <span className={styles.brandFallback}>{b.name}</span>
-              </Link>
-            ))}
-          </div>
+          {visibleTiers.map((tierBrands, tierIdx) => (
+            <div
+              key={`tier-${tierIdx}`}
+              className={[
+                styles.brandsGrid,
+                tierIdx > 0 ? styles.brandsGridExtra : "",
+              ].join(" ")}
+              data-tier={tierIdx}
+            >
+              {tierBrands.map((b, i) => (
+                <Link
+                  to={`/catalog?make=${encodeURIComponent(b.name)}`}
+                  key={b.slug}
+                  className={`${styles.brandItem} ${styles.brandReveal}`}
+                  aria-label={T.browse(b.label || b.name)}
+                  data-testid={`brand-logo-${b.slug}`}
+                  data-row={tierIdx}
+                  style={{ animationDelay: `${(tierIdx === 0 ? 300 : 60) + i * 110}ms` }}
+                >
+                  <img
+                    className={styles.brandLogo}
+                    src={b.src}
+                    alt={b.name}
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      if (e.currentTarget.nextSibling) {
+                        e.currentTarget.nextSibling.style.display = "inline";
+                      }
+                    }}
+                  />
+                  <span className={styles.brandFallback}>{b.label || b.name}</span>
+                  <span className={styles.brandHoverLabel} aria-hidden="true">
+                    {b.label || b.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          ))}
         </div>
 
-        {/* OTHER BRANDS — links straight to the full catalog where the user
-            can filter by any make. (Previously this was a show-more toggle
-            that revealed the rest of the 51 brands; removed June 2026.) */}
+        {/* Toggle row — expand further OR (when all visible) jump to full catalog */}
         <div className={styles.otherBrands}>
-          <Link
-            to="/catalog"
-            className={styles.otherBrands2}
-            data-testid="brands-show-more"
-          >
-            {T.otherBrands}
-          </Link>
+          {tier > 1 && (
+            <button
+              type="button"
+              className={styles.collapseBtn}
+              onClick={() => setTier(1)}
+              data-testid="brands-collapse"
+            >
+              ← {T.collapse}
+            </button>
+          )}
+          {tier < BRAND_TIERS.length ? (
+            <button
+              type="button"
+              className={styles.otherBrands2}
+              onClick={handleToggleClick}
+              data-testid="brands-show-more"
+            >
+              {T.more}
+            </button>
+          ) : (
+            <Link
+              to="/catalog"
+              className={styles.otherBrands2}
+              data-testid="brands-all"
+            >
+              {T.allBrands}
+            </Link>
+          )}
         </div>
       </div>
     </section>

@@ -157,7 +157,7 @@ export default function BlogPage() {
               <BracketLeft />
               {tLocale === 'ru' ? (
                 <p className={styles.descText}>
-                  <span className={styles.descFirst}>Экспертные обзоры покупки авто с аукционов Германии и Европы.</span><br />
+                  <span className={styles.descFirst}>Экспертные обзоры покупки авто с аукционов Европы.</span><br />
                   Рыночная аналитика, пошаговые руководства и реальные<br />
                   истории импорта — всё, что нужно знать перед стартом.
                 </p>

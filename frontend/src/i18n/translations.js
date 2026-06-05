@@ -627,7 +627,7 @@ const translations = {
     english: 'English',
     bulgarian: 'Russian',
     heroTitle: 'Cars from auctions',
-    heroTitleHighlight: 'Germany & Europe',
+    heroTitleHighlight: 'Europe',
     heroSubtitle: 'VIN check, car selection, delivery and customs clearance',
     heroPlaceholder: 'Enter VIN code (17 characters)',
     heroButton: 'Check',

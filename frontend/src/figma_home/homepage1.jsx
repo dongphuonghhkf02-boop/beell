@@ -27,12 +27,12 @@ import styles from "./homepage1.module.css";
 const T = {
   en: {
     searchForCars: "Source cars ",
-    fromAmericaAndKorea: "from Germany and across Europe",
+    fromAmericaAndKorea: "from across Europe",
     ourClientsSay: "what our clients say",
   },
   ru: {
     searchForCars: "Выбор автомобилей",
-    fromAmericaAndKorea: "из Германии и Европы",
+    fromAmericaAndKorea: "из Европы",
     ourClientsSay: "Что говорят наши клиенты",
   },
 };

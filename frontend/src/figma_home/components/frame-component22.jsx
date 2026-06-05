@@ -28,7 +28,7 @@ const FrameComponent22 = ({ className = "" }) => {
     ? {
         line1: "Рассчитайте автомобиль самостоятельно",
         line2: "с гарантированной ценой",
-        fromUsaKorea: "Из Германии и Европы",
+        fromUsaKorea: "Из Европы",
         searchPlaceholder: "Поиск по VIN или номеру партии",
         searchAria: "Поиск по VIN или номеру партии",
         calculate: "РАССЧИТАТЬ",
@@ -38,7 +38,7 @@ const FrameComponent22 = ({ className = "" }) => {
     : {
         line1: "Calculate a car yourself",
         line2: "with a price guarantee",
-        fromUsaKorea: "From Germany and Europe",
+        fromUsaKorea: "From Europe",
         searchPlaceholder: "Search by VIN or lot number",
         searchAria: "Search by VIN or lot number",
         calculate: "CALCULATE",

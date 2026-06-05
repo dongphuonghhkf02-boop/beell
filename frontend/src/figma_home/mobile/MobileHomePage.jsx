@@ -90,7 +90,7 @@ const FALLBACK_REVIEWS = {
 const I18N = {
   en: {
     searchForCars: 'Source cars',
-    fromAmericaAndKorea: 'from Germany and across Europe',
+    fromAmericaAndKorea: 'from across Europe',
     searchForCarsFromAmericaKorea: 'Source cars from Europe via mail.de',
     mostPopularBrands: 'Most popular brands',
     otherBrandsPlus: 'Other brands +',
@@ -162,7 +162,7 @@ const I18N = {
     // Calculator block
     calculateCarYourself: 'Calculate a car yourself',
     withPriceGuarantee: 'with a price guarantee',
-    fromUsaKorea: 'From Germany and Europe',
+    fromUsaKorea: 'From Europe',
     searchByVin: 'Search by VIN or lot number',
     calculate: 'Calculate',
     allCatalogPlus: 'All catalog +',
@@ -181,7 +181,7 @@ const I18N = {
   },
   ru: {
     searchForCars: 'Выбор автомобилей',
-    fromAmericaAndKorea: 'из Германии и Европы',
+    fromAmericaAndKorea: 'из Европы',
     searchForCarsFromAmericaKorea: 'Подбор авто из Европы через mail.de',
     mostPopularBrands: 'Самые популярные бренды',
     otherBrandsPlus: 'Другие бренды +',
@@ -253,7 +253,7 @@ const I18N = {
     // Calculator block
     calculateCarYourself: 'Рассчитайте автомобиль самостоятельно',
     withPriceGuarantee: 'с гарантированной ценой',
-    fromUsaKorea: 'Из Германии и Европы',
+    fromUsaKorea: 'Из Европы',
     searchByVin: 'Поиск по VIN или номеру партии',
     calculate: 'Рассчитать',
     allCatalogPlus: 'Весь каталог +',
@@ -1606,22 +1606,24 @@ function Field({ label, value, onChange, placeholder, type = 'text', inputMode, 
 /* ─────────────────────────────────────────────────────────────────────── */
 
 const MOBILE_FEATURED_BRANDS = [
-  { slug: 'audi',    name: 'Audi',    src: '/mobile/pngwing-com-4-1@2x.png' },
-  { slug: 'bmw',     name: 'BMW',     src: '/mobile/pngwing-com-3-1@2x.png' },
-  { slug: 'jeep',    name: 'Jeep',    src: '/mobile/pngwing-com-5-1@2x.png' },
-  { slug: 'toyota',  name: 'Toyota',  src: '/mobile/pngwing-com-1-1@2x.png' },
-  { slug: 'ford',    name: 'Ford',    src: '/mobile/pngwing-com-6-2@2x.png' },
-  { slug: 'hyundai', name: 'Hyundai', src: '/mobile/pngwing-com-1@2x.png' },
+  { slug: 'mercedes',   name: 'Mercedes-Benz', src: '/figma/brands/mercedes.webp'   },
+  { slug: 'jeep',       name: 'Jeep',          src: '/figma/brands/jeep.webp'       },
+  { slug: 'toyota',     name: 'Toyota',        src: '/figma/brands/toyota.webp'     },
+  { slug: 'bmw',        name: 'BMW',           src: '/figma/brands/bmw.webp'        },
+  { slug: 'hyundai',    name: 'Hyundai',       src: '/figma/brands/hyundai.webp'    },
+  { slug: 'volkswagen', name: 'Volkswagen',    src: '/figma/brands/volkswagen.webp' },
 ];
 
 const MOBILE_EXTRA_BRANDS = [
-  'acura','alfa-romeo','aston-martin','bentley','buick','cadillac',
-  'chevrolet','chrysler','dodge','ferrari','fiat','genesis','gmc',
-  'honda','hummer','infiniti','international','isuzu','jaguar','kia',
-  'lamborghini','land-rover','lexus','lincoln','lotus','maserati',
-  'mazda','mercedes','mg','mini','mitsubishi','nissan','polestar',
-  'pontiac','porsche','ram','rolls-royce','saab','smart','subaru',
-  'suzuki','tesla','volkswagen','volvo','yamaha',
+  'audi','ford','honda','kia','lexus','mazda',
+  'nissan','porsche','tesla','chevrolet','dodge','cadillac',
+  'acura','alfa-romeo','aston-martin','bentley','buick',
+  'chrysler','ferrari','fiat','genesis','gmc',
+  'hummer','infiniti','international','isuzu','jaguar',
+  'lamborghini','land-rover','lincoln','lotus','maserati',
+  'mg','mini','mitsubishi','polestar',
+  'pontiac','ram','rolls-royce','saab','smart','subaru',
+  'suzuki','volvo','yamaha',
 ].map((slug) => ({
   slug,
   name: slug
@@ -3078,7 +3080,7 @@ function MobileCalculateCar({ t }) {
                 color: '#17202A',
               }}
             >
-              {t?.fromUsaKorea || 'From Germany and Europe'}
+              {t?.fromUsaKorea || 'From Europe'}
             </p>
           </div>
 
@@ -4087,7 +4089,7 @@ function MobileHowToBuyTurnkey() {
             whiteSpace: 'nowrap',
           }}
         >
-          {isRu ? 'Германия/Европа' : 'Germany/Europe'}
+          {isRu ? 'Европа' : 'Europe'}
         </h3>
       </div>
     </section>
@@ -5471,7 +5473,7 @@ function MobileOurClientsSay({ reviews, googleRating, googleReviewsCount, active
             </span>
           </div>
           <a
-            href="https://g.page/r/bibicars/review"
+            href="https://g.page/r/dmauto/review"
             target="_blank"
             rel="noopener noreferrer"
             data-testid="mobile-our-clients-say-reviews-link"

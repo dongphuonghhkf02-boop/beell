@@ -66,7 +66,7 @@ export default function CalculateYourselfBlock() {
 
           {/* RIGHT — copy + form */}
           <div className="cyb-right">
-            <div className="cyb-subtitle">From Germany and Europe</div>
+            <div className="cyb-subtitle">From Europe</div>
 
             <form onSubmit={submit} className="cyb-form" data-testid="calc-yourself-form">
               <div className="cyb-input-wrap">
