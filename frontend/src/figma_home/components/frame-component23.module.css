@@ -1,34 +1,16 @@
 /* =============================================================================
- * DM Auto — "How we work" block
+ * DM Auto — "Three ways we work" recomposed block (June 2026)
  *
- * Pixel-perfect Figma rebuild.
- *   Background      : #F5F0E8 (var(--color-black))
- *   Title           : "How we work" - Mazzard H Bold, 96px, color #162E51,
- *                       uppercase, top-left of inner container.
- *   Tag (right)     : bracketed label
- *                       [ WE WORK FOR EACH CLIENT
- *                         DEPENDING ON THE BUDGET ]
- *                       Brackets: 3px stroke #D8D0C6, height 76px
- *                       Line 1: orange (#162E51), Mazzard H Medium, ~16-18px
- *                       Line 2: white,           Mazzard H Medium, ~16-18px
- *
- *   Cards (3 across):
- *     [1] Standard          — bg #17202A (dark)
- *     [2] Turnkey           — bg #162E51 (yellow)  + "popular" pill
- *     [3] Sourcing+Delivery — bg #17202A (dark)
- *
- *   Each card has:
- *     - top-left bracket counter [1] / [2] / [3] (3px stroke #D8D0C6 or #F5F0E8)
- *     - title          : Mazzard H Bold, 40px (orange on dark, #F5F0E8 on yellow)
- *     - description    : Helvetica Now Display Regular, 22-24px
- *                          (white on dark, #F5F0E8 on yellow)
- *     - cta line       : Helvetica Now Display Bold, 30-32px
- *                          (orange on dark, #F5F0E8 on yellow)
- *
- *   Bottom card:
- *     "Have a question? / Contact us" - Mazzard H Bold, 32px
- *     phones - Helvetica Now Display Bold, 24px, orange
- *     1px #162E51 border, rounded 8px
+ * Goal: distinct from the previous "How we work" Figma frame.
+ *   • No [bracket] decorations — replaced by L-shaped amber/navy corner
+ *     ticks (same design language as the calculator block).
+ *   • No `[1] [2] [3]` numerals — replaced by big outlined "01 / 03"
+ *     chapter numbers with a thin amber underline.
+ *   • Light card surfaces by default; centre card flipped to navy with
+ *     a "most chosen" pill so the popular tier reads as the hero.
+ *   • Bullet feature list per card + one-line CTA tagline at the bottom.
+ *   • Bottom CTA card pivots from passive "contact us" to a primary
+ *     action: "Get a free consultation".
  * ========================================================================== */
 
 .howWeWorkSection {
@@ -43,141 +25,97 @@
 .inner {
   width: 100%;
   max-width: 1920px;
-  /* Per Figma spec: section total 1920×1813.
-     – top padding to "HOW WE WORK" title: 154
-     – horizontal: 0 (cards row spans full 1920 width)
-     – bottom padding: 154 */
-  padding: 154px 0 154px;
+  padding: 120px 0;
   display: flex;
   flex-direction: column;
-  gap: 131px;   /* brackets-bottom → cards-top: 130.83 ≈ 131 */
+  gap: 96px;
   box-sizing: border-box;
 }
 
 /* ─── Top row ────────────────────────────────────────────────────────── */
-/* Per design: stacked column.
-   – Row 1: "HOW WE WORK" centered horizontally
-   – 65px gap (visual gap between title bottom and bracket top, derived
-     from spec: bracket top y = 315 from section top, title at y = 154
-     with line-height 96 → bottom ≈ 250, so gap = 315 − 250 = 65)
-   – Row 2: bracketed "[ WE WORK FOR EACH CLIENT / DEPENDING ON THE
-     BUDGET ]" right-aligned. */
 .topRow {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 65px;
+  align-items: center;
+  gap: 28px;
   width: 100%;
+  padding: 0 100px;
+  box-sizing: border-box;
 }
 
 .howWeWork {
   margin: 0;
   font-family: var(--font-mazzard);
-  /* Mazzard H Bold = 700 */
   font-weight: 700;
-  font-size: 96px;
-  line-height: 100%;
+  font-size: clamp(40px, 5.4vw, 88px);
+  line-height: 1;
   color: var(--color-orange-100);
-  text-transform: uppercase;
-  letter-spacing: -0.005em;
-  /* CENTERED — was top-left in the old build. Per Figma the HW WORK
-     title is centered horizontally on the section. */
+  letter-spacing: -0.012em;
   text-align: center;
   width: 100%;
 }
 
-.eachClientTag {
-  display: flex;
-  /* RIGHT-ALIGNED — was inline next to the title. Per Figma the
-     bracketed tag sits below the title, on the right side of the
-     section. We keep ~100px right inset so it doesn't crash into
-     the page edge. */
-  justify-content: flex-end;
-  padding: 0 100px 0 0;
+/* Sub-tag with corner-tick frame (replaces the old [ … ] brackets) */
+.subTagPlate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-radius: 4px;
+  background-color: rgba(22, 46, 81, 0.04);
+}
+.subTagAccent {
+  width: 4px;
+  height: 38px;
+  background-color: #feae00;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.subTagPlate::before,
+.subTagPlate::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-orange-100);
+  border-style: solid;
+  border-width: 0;
+}
+.subTagPlate::before {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 4px;
+}
+.subTagPlate::after {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-bottom-right-radius: 4px;
 }
 
-.eachClientStack {
+.subTagStack {
   display: inline-flex;
   flex-direction: column;
   gap: 4px;
-  white-space: nowrap;
-  text-align: left;
   font-family: var(--font-mazzard);
-  font-weight: 500; /* Mazzard H Medium */
-  font-size: 18px;
-  line-height: 120%;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-
-.eachClientYellow { color: var(--color-orange-100); }
-.eachClientWhite  { color: var(--color-white); }
-
-/* ─── Bracketed label `[ … ]` with 3px #D8D0C6 brackets ──────────────── */
-/* The bracket is built with two pseudo-elements: ::before is "[" and
-   ::after is "]". Each is rendered as a vertical 3px line plus two
-   small horizontal caps, all in the variable colour `--bracket-color`.
-*/
-
-.bracketLabel {
-  display: inline-flex;
-  align-items: center;
-  position: relative;
-  /* Outer padding pushes the bracket lines 70 px AWAY from the text
-     on both sides — matching the canonical Figma spec used by
-     Vehicle Deals ("Thousands of listings.") and Before/After
-     ("Our clients receive the best service"). Previously the
-     bracketLabel had only 14 px of horizontal padding which made the
-     "WE WORK FOR EACH CLIENT" block look visibly tighter than its
-     two reference siblings. */
-  padding: 0 70px;
-  --bracket-color: var(--color-dimgray-200);
-}
-
-.bracketChild {
-  display: inline-flex;
-  align-items: center;
-  /* Vertical padding only — horizontal spacing is owned by the
-     bracketLabel above so the 70 px gap to the bracket lines stays
-     consistent across all four bracketed taglines on /welcome. */
-  padding: 2px 0;
-}
-
-.bracketLabel::before,
-.bracketLabel::after {
-  content: "";
-  position: absolute;
-  /* Hug the text rather than sticking out 8px above/below — keeps the
-     visual proportion identical between EN ("WE WORK FOR EACH CLIENT")
-     and BG ("РАБОТИМ ЗА ВСЕКИ КЛИЕНТ"). */
-  top: 0;
-  bottom: 0;
-  width: 16px;
-  border: 3px solid var(--bracket-color);
-}
-
-.bracketLabel::before {
-  left: 0;
-  border-right: 0;
-}
-
-.bracketLabel::after {
-  right: 0;
-  border-left: 0;
-}
+.subTagLine1 { color: var(--color-orange-100); }
+.subTagLine2 { color: rgba(22, 46, 81, 0.65); font-weight: 500; }
 
 /* ─── Cards row ──────────────────────────────────────────────────────── */
-/* Per Figma spec:
-   – section width 1920
-   – left & right padding 100 each → content area 1720
-   – 3 equal cards with 10px gap between them
-   – each card width ≈ (1720 − 20) / 3 ≈ 566.67 px (Figma: 562.77 +
-     small horizontal asymmetry; we use auto-fit grid so the layout
-     fluidly matches at any width while preserving the 10px gap). */
 .cardsRow {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 10px;
+  gap: 20px;
   width: 100%;
   padding: 0 100px;
   box-sizing: border-box;
@@ -187,57 +125,61 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 38px;
-  padding: 40px 40px 56px;
+  gap: 22px;
+  padding: 44px 38px 40px;
   min-height: 620px;
   box-sizing: border-box;
+  border-radius: 18px;
+  isolation: isolate;
+  overflow: hidden;
 }
 
-/* ── Hover parallax (zoom only, NO 3D tilt, NO glow) ────────────────────────
- * The user wanted the gentle parallax "zoom" feel back on the 3 plan cards
- * but with a CLEAN, FLUID hover: just a noticeable scale-up / scale-down on
- * enter and leave — no geometric tilt/rotation, no Z-lift, and no amber
- * glow "подсветка".
- *
- * MOTION CURVE NOTES:
- *  • Duration is 560 ms — fast enough to feel responsive but long enough
- *    for the eye to track a "flowing" melt-in / melt-out rather than a
- *    binary snap.
- *  • Easing is a symmetric in-out cubic-bezier `(0.65, 0, 0.35, 1)`. The
- *    in-out curve spreads the motion evenly across the whole window so
- *    the scale feels like it "flows" instead of jumping.
- *  • `box-shadow` rides on a slightly slower 640 ms curve so the
- *    elevation settles a hair AFTER the scale completes — adds a
- *    layered "weight" feel.
- *
- * ─── CRITICAL: TRANSFORM-FUNCTION COMPATIBILITY ───
- *
- * The cards are direct children of `.cardsRow[data-stagger]` and pick up
- * the site-wide reveal cascade animation `bibiRevealFadeUp` with
- * `animation-fill-mode: both`. After that animation completes, the held
- * end-state value of `transform: translate3d(0, 0, 0)` lives in the
- * Animations cascade origin, which sits ABOVE the Author origin even
- * when the static declaration is `!important`. More importantly: when a
- * CSS transition tries to interpolate between two `transform` values
- * that DO NOT share the same function list, the browser can NOT
- * compute intermediate frames — it just snaps to the end value.
- *
- * That is why the previous "transform: scale(1.06) !important" tried to
- * transition from `translate3d(0,0,0)` → `scale(1.06)` and ended up
- * SNAPPING (no smooth interpolation possible across mismatched function
- * lists).
- *
- * Fix: keep the function list identical on both rest and hover. Rest is
- * `translate3d(0,0,0) scale(1)` and hover is `translate3d(0,0,0)
- * scale(1.06)`. With both transforms sharing `translate3d() scale()`,
- * the browser interpolates the scale parameter component-by-component
- * across the 560 ms transition — giving a properly flowing zoom.
- *
- * `:global()` is required because the tilt-card classes come from the
- * shared global TiltParallax.css while `.card` is the local CSS-module
- * class. */
+/* Light tier — cream/white with subtle navy stamp watermark */
+.cardLight {
+  background-color: #FFFDFC;
+  color: var(--color-orange-100);
+  border: 1px solid rgba(22, 46, 81, 0.10);
+}
+.cardLight::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(22, 46, 81, 0.05), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Dark tier — navy with amber accents */
+.cardDark {
+  background-color: var(--color-orange-100);
+  color: #F5F0E8;
+  border: 1px solid rgba(254, 174, 0, 0.18);
+}
+.cardDark::before {
+  content: "";
+  position: absolute;
+  left: -80px;
+  bottom: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(254, 174, 0, 0.16), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle pop on the "popular" middle card */
+.cardPopular {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 50px rgba(22, 46, 81, 0.22);
+}
+
+/* Hover parallax — same fluid scale as before, no rotate */
 .card:global(.tilt-card) {
-  /* Fast & fluid — quick to follow the cursor, smooth to settle. */
   transform: translate3d(0, 0, 0) scale(1) !important;
   transform-origin: center center;
   will-change: transform, box-shadow;
@@ -245,235 +187,317 @@
     transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
+.cardPopular:global(.tilt-card) {
+  transform: translate3d(0, -8px, 0) scale(1) !important;
+}
 .card:global(.tilt-card.tilt-hover),
 .card:global(.tilt-card.tilt-pressed) {
-  /* Hover state — same function list, only the scale parameter changes
-     so the transition interpolates smoothly over 560 ms. */
-  transform: translate3d(0, 0, 0) scale(1.06) !important;
+  transform: translate3d(0, 0, 0) scale(1.03) !important;
   box-shadow:
-    0 28px 52px -22px rgba(0, 0, 0, 0.55),
-    0 12px 22px -14px rgba(0, 0, 0, 0.35) !important;
+    0 28px 52px -22px rgba(0, 0, 0, 0.35),
+    0 12px 22px -14px rgba(0, 0, 0, 0.22) !important;
+}
+.cardPopular:global(.tilt-card.tilt-hover),
+.cardPopular:global(.tilt-card.tilt-pressed) {
+  transform: translate3d(0, -10px, 0) scale(1.03) !important;
 }
 
-.cardDark {
-  background-color: var(--color-gray-200); /* #17202A */
-  /* Subtle leather/noise vignette to match Figma material */
-  background-image:
-    radial-gradient(ellipse at 30% 20%, rgba(22, 46, 81, 0.04) 0%, transparent 60%),
-    radial-gradient(ellipse at 70% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
+/* ── Corner ticks (L-shape) — replaces the [bracket] decoration ── */
+.cornerTick {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  z-index: 2;
 }
+.cardLight .cornerTick { border-color: rgba(22, 46, 81, 0.45); }
+.cardDark  .cornerTick { border-color: #feae00; }
+.cornerTL { top: 16px; left: 16px;   border-top-width: 2px; border-left-width: 2px;  border-top-left-radius: 4px; }
+.cornerBR { bottom: 16px; right: 16px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 4px; }
 
-.cardYellow {
-  background-color: var(--color-orange-100);
-  /* Card 2 is slightly larger / popped forward in the Figma — keep flat
-     visual but allow the popular pill to align right. */
-}
-
+/* ── Top row inside card (step + popular pill) ────────────────────── */
 .cardTop {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  width: 100%;
-  min-height: 48px;
+  gap: 12px;
+  min-height: 56px;
 }
 
-.tileNum {
+/* Big chapter numeral "01" with "/ 03" subtle and amber underline */
+.stepBlock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  position: relative;
+  padding-bottom: 10px;
+}
+.stepNum {
   font-family: var(--font-mazzard);
-  /* Per Figma: Mazzard H SemiBold = 600 (was Medium 500). */
-  font-weight: 600;
-  /* Per Figma: number glyph at 24px size, centered inside the fixed
-     39.239 × 32.699 bracket frame (see overrides below). The previous
-     22px / 500 was a Wave-2 carry-over that visually squished the digit. */
-  font-size: 24px;
-  line-height: 100%;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   color: inherit;
   display: inline-block;
-  min-width: 14px;
-  text-align: center;
+}
+.cardLight .stepNum { color: var(--color-orange-100); }
+.cardDark  .stepNum { color: #feae00; }
+
+.stepSlash {
+  font-family: var(--font-mazzard);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.stepUnderline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 38px;
+  height: 2px;
+  background-color: #feae00;
+  border-radius: 2px;
 }
 
-/* ──────────────────────────────────────────────────────────────────────
-   Card-tile bracket override.
-
-   The generic `.bracketLabel` (used by "WE WORK FOR EACH CLIENT") auto-
-   stretches its 3-px brackets to hug the wrapped text content. That
-   behaviour is correct for the tag block but it COMPRESSED the small
-   number badges [1] [2] [3] on plan cards because the inner glyph is
-   a single ~24px tall character.
-
-   Per Figma spec the number bracket frame is FIXED:
-     • width  : 39.239 px
-     • height : 32.699 px
-     • stroke : 3 px solid #D8D0C6
-   We re-apply that exact geometry when a `.bracketLabel` contains a
-   `.tileNum` child — without breaking the tag-block sibling.
-   ────────────────────────────────────────────────────────────────────── */
-.bracketLabel:has(> .bracketChild > .tileNum) {
-  padding: 0;
-  width: 39.239px;
-  height: 32.699px;
+/* "Most chosen" pill on popular card */
+.popularPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #feae00;
+  color: var(--color-orange-100);
+  font-family: var(--font-mazzard);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   flex-shrink: 0;
 }
-.bracketLabel:has(> .bracketChild > .tileNum) > .bracketChild {
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  justify-content: center;
-}
-.bracketLabel:has(> .bracketChild > .tileNum)::before,
-.bracketLabel:has(> .bracketChild > .tileNum)::after {
-  top: 0;
-  bottom: 0;
-  width: 8px; /* visual width of the bracket cap — keeps 3 px stroke + cap */
+.popularDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-orange-100);
 }
 
-.cardDark .tileNum   { color: var(--color-dimgray-200); }
-.cardYellow .tileNum { color: var(--color-gray-500); }   /* #F5F0E8 */
+/* Small uppercase tag above title */
+.cardTag {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mazzard);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.65;
+}
 
-/* ─── Popular pill ──────────────────────────────────────────────────── */
+/* Title */
+.cardTitle {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-mazzard);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.cardLight .cardTitle { color: var(--color-orange-100); }
+.cardDark  .cardTitle { color: #F5F0E8; }
 
-.popularPill {
-  cursor: default;
-  border: 1px solid var(--color-black);
-  background: transparent;
-  color: var(--color-black);
+/* Description */
+.cardDesc {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-mazzard);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.cardLight .cardDesc { color: rgba(23, 32, 42, 0.78); }
+.cardDark  .cardDesc { color: rgba(245, 240, 232, 0.86); }
+
+/* Feature list */
+.featureList {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px dashed;
+}
+.cardLight .featureList { border-color: rgba(22, 46, 81, 0.18); }
+.cardDark  .featureList { border-color: rgba(254, 174, 0, 0.24); }
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-mazzard);
   font-weight: 500;
-  font-size: 16px;
-  letter-spacing: 0.02em;
-  padding: 8px 16px;
-  border-radius: 6px;
-  line-height: 1;
-  text-transform: lowercase;
+  font-size: 15px;
+  letter-spacing: 0.01em;
 }
+.featureItem svg { color: #feae00; flex-shrink: 0; }
+.cardLight .featureItem { color: var(--color-orange-100); }
+.cardDark  .featureItem { color: #F5F0E8; }
 
-/* ─── Card titles ───────────────────────────────────────────────────── */
-
-.cardTitle {
-  margin: 0;
-  font-family: var(--font-mazzard);
-  /* Mazzard H Bold = 700 */
-  font-weight: 700;
-  font-size: 40px;
-  line-height: 110%;
-  letter-spacing: -0.005em;
-}
-
-.titleOrange { color: var(--color-orange-100); }
-.titleBlack  { color: var(--color-gray-500); }
-
-/* ─── Card description ─────────────────────────────────────────────── */
-
-.cardDesc {
-  margin: 0;
-  font-family: var(--font-helvetica-now-display);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 130%;
-  max-width: 520px;
-}
-
-.descWhite { color: var(--color-white); }
-.descBlack { color: var(--color-gray-500); }
-
-/* ─── Card CTA / catchphrase ───────────────────────────────────────── */
-
+/* Tagline pinned to bottom */
 .cardCta {
-  margin: 0;
-  margin-top: auto; /* pin to bottom */
-  font-family: var(--font-helvetica-now-display);
+  position: relative;
+  z-index: 1;
+  margin: auto 0 0 0;
+  padding-top: 26px;
+  font-family: var(--font-mazzard);
   font-weight: 700;
-  font-size: 32px;
-  line-height: 115%;
+  font-size: 20px;
+  line-height: 1.25;
   letter-spacing: -0.005em;
 }
+.cardLight .cardCta { color: var(--color-orange-100); }
+.cardDark  .cardCta { color: #feae00; }
 
-.ctaOrange { color: var(--color-orange-100); }
-.ctaBlack  { color: var(--color-gray-500); }
-
-/* ─── Bottom: Have a question card ─────────────────────────────────── */
-
+/* ─── Bottom CTA panel ──────────────────────────────────────────────── */
 .questionWrap {
   display: flex;
   justify-content: center;
   width: 100%;
-}
-
-.questionCard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-  padding: 56px 96px;
-  border: 1px solid var(--color-orange-100);
-  border-radius: 8px;
-  text-align: center;
-  width: 100%;
-  max-width: 564px;
+  padding: 0 100px;
   box-sizing: border-box;
 }
 
+.questionCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1100px;
+  padding: 44px 56px;
+  border-radius: 18px;
+  background-color: var(--color-gray-200, #F5F0E8);
+  border: 1px solid rgba(22, 46, 81, 0.10);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.cornerOnQuestion { border-color: rgba(22, 46, 81, 0.55) !important; }
+
+.questionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+}
 .questionTitle {
   margin: 0;
   font-family: var(--font-mazzard);
   font-weight: 700;
-  font-size: 32px;
-  line-height: 120%;
-  color: var(--color-white);
-  text-align: center;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.15;
+  color: var(--color-orange-100);
+  letter-spacing: -0.01em;
 }
+.questionSubtitle {
+  margin: 0;
+  max-width: 640px;
+  font-family: var(--font-mazzard);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(23, 32, 42, 0.74);
+}
+
+.questionRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.questionCta {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 26px;
+  background-color: var(--color-orange-100);
+  color: #F5F0E8;
+  border-radius: 12px;
+  font-family: var(--font-mazzard);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(22, 46, 81, 0.18);
+  transition: background-color .18s ease, transform .05s ease, box-shadow .18s ease;
+}
+.questionCta:hover {
+  background-color: #1c3a66;
+  box-shadow: 0 10px 28px rgba(22, 46, 81, 0.26);
+}
+.questionCta:active { transform: translateY(1px); }
 
 .questionPhones {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: inline-flex;
   align-items: center;
+  gap: 10px;
 }
-
 .questionPhone {
-  font-family: var(--font-helvetica-now-display);
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 100%;
+  font-family: var(--font-mazzard);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
   color: var(--color-orange-100);
   text-decoration: none;
-  letter-spacing: 0.02em;
-  transition: filter 0.15s ease;
+  transition: color .15s ease;
 }
-
-.questionPhone:hover { filter: brightness(1.15); }
+.questionPhone:hover { color: #feae00; }
+.questionPhoneSep { color: rgba(22, 46, 81, 0.4); }
 
 /* ─── Responsive ───────────────────────────────────────────────────── */
 
 @media screen and (max-width: 1350px) {
-  .inner { padding: 110px 64px; gap: 72px; }
-  .howWeWork { font-size: 72px; }
-  .cardTitle { font-size: 34px; }
-  .cardCta { font-size: 28px; }
-  .card { min-height: 560px; padding: 36px 32px 48px; gap: 32px; }
-  /* Scale the bracket↔text gap down on smaller desktops so the
-     bracketed tagline doesn't overflow the 100px right inset. */
-  .bracketLabel:not(:has(> .bracketChild > .tileNum)) { padding: 0 40px; }
+  .inner { padding: 96px 0; gap: 64px; }
+  .topRow, .cardsRow, .questionWrap { padding-left: 56px; padding-right: 56px; }
+  .stepNum { font-size: 48px; }
+  .cardTitle { font-size: 26px; }
+  .card { padding: 38px 30px 34px; min-height: 580px; }
 }
 
 @media screen and (max-width: 925px) {
-  .inner { padding: 64px 24px; gap: 40px; }
-  .topRow { flex-direction: column; gap: 24px; }
-  .howWeWork { font-size: 44px; }
-  .eachClientTag { padding-top: 0; }
-  .eachClientStack { font-size: 14px; white-space: normal; }
+  .inner { padding: 64px 0; gap: 40px; }
+  .topRow, .cardsRow, .questionWrap { padding-left: 22px; padding-right: 22px; }
   .cardsRow { grid-template-columns: 1fr; gap: 16px; }
-  .card { min-height: 0; padding: 28px 22px 36px; gap: 24px; }
-  .cardTitle { font-size: 28px; }
-  .cardDesc { font-size: 18px; }
-  .cardCta  { font-size: 22px; }
-  .questionCard { padding: 36px 24px; gap: 22px; }
-  .questionTitle { font-size: 24px; }
-  .questionPhone { font-size: 18px; }
-  .bracketLabel:not(:has(> .bracketChild > .tileNum)) { padding: 0 20px; }
+  .cardPopular { transform: none; }
+  .cardPopular:global(.tilt-card) { transform: translate3d(0, 0, 0) scale(1) !important; }
+  .card { min-height: 0; padding: 32px 24px; }
+  .stepNum { font-size: 40px; }
+  .cardTitle { font-size: 22px; }
+  .cardDesc, .featureItem { font-size: 14px; }
+  .cardCta { font-size: 17px; }
+  .subTagPlate { padding: 14px 22px; }
+  .subTagStack { font-size: 11px; }
+  .questionCard { padding: 32px 22px; }
+  .questionRow { flex-direction: column; gap: 14px; }
 }
 
 @media screen and (max-width: 480px) {
-  .howWeWork { font-size: 36px; }
-  .bracketLabel:not(:has(> .bracketChild > .tileNum)) { padding: 0 14px; }
+  .cornerTick { width: 16px; height: 16px; }
 }
