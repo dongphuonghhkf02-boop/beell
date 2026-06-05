@@ -32,7 +32,7 @@ const FrameComponent16 = ({
           <div className={styles.dataLayoutChild} />
           <div className={styles.turnkeyPriceInBulgariaParent}>
             <div className={styles.turnkeyPriceIn}>
-              Turnkey price in Bulgaria
+              Turnkey price (BY / RU)
             </div>
             <h3 className={styles.euro}>6,500 euro</h3>
           </div>

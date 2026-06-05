@@ -533,7 +533,7 @@ export default function VehicleCardRow({ vehicle, onClick }) {
               onClick={isSold ? handleFindSimilar : (e) => { e.stopPropagation(); onClick?.(); }}
               data-testid={isSold ? `find-similar-${vin || v.id || v.lot_number}` : `vehicle-cta-${vin || v.id || v.lot_number}`}
             >
-              {isSold ? (t('cardFindSimilarVehicles') || 'find similar vehicles') : (t('cardExactCostBulgaria') || 'exact cost in Bulgaria')}
+              {isSold ? (t('cardFindSimilarVehicles') || 'find similar vehicles') : (t('cardExactCostBulgaria') || 'exact cost (BY / RU)')}
             </button>
           </div>
         </div>

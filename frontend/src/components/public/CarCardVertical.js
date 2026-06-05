@@ -169,7 +169,7 @@ export const CarCardVertical = ({ v, idx = 0 }) => {
         {/* Left: Black turnkey price box */}
         <div className="bg-[var(--bg-base)] rounded-lg px-4 py-4 flex flex-col justify-between min-h-[120px]">
           <div className="text-[14px] text-[#EFEFEF] leading-snug">
-            Estimated turnkey price in Bulgaria
+            Estimated turnkey price (BY / RU)
           </div>
           <div
             className="text-[var(--accent-brand)] font-bold uppercase tracking-wide mt-2"
@@ -209,7 +209,7 @@ export const CarCardVertical = ({ v, idx = 0 }) => {
       {/* ---------- FOOTER: Average cost + More details button ---------- */}
       <div className="px-6 pb-6 pt-4 mt-auto flex items-end justify-between gap-4">
         <div>
-          <div className="text-[14px] text-[#EFEFEF] mb-1">Average cost in Bulgaria</div>
+          <div className="text-[14px] text-[#EFEFEF] mb-1">Average cost (BY / RU)</div>
           <div
             className="text-[14px] font-bold uppercase text-[var(--accent-brand)]"
             data-testid={`car-card-${idx}-average-price`}

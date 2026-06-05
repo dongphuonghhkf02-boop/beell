@@ -31,7 +31,7 @@ const STEPS = [
   {
     n: 4,
     icon: Ship,
-    title: 'Customs + keys in Bulgaria',
+    title: 'Customs + keys (BY / RU)',
     text: 'Sea freight to a European port, customs clearance, adaptation, registration — you just drive.',
   },
 ];
@@ -103,7 +103,7 @@ export default function HowToBuyTurnkeyBlock() {
             <p className="text-[12px] md:text-[13px] uppercase tracking-[0.06em] leading-snug">
               <span className="text-[var(--accent-brand)]">Three origins.</span>
               <br />
-              <span className="text-[var(--text-primary)]">One turnkey price to Bulgaria.</span>
+              <span className="text-[var(--text-primary)]">One turnkey price to Belarus / Russia.</span>
             </p>
             <span className="text-[var(--accent-brand)] text-[28px] leading-none font-light select-none">]</span>
           </div>

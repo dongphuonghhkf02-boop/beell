@@ -55,7 +55,7 @@ const FOOTER_T = {
     defaultHours: "Mon - Fri, 10.00 - 19.00",
     evaxCredit: "/ Website made with Eva-X /",
     registrationLabel: "Registration address:",
-    defaultRegistrationAddress: "Republic of Bulgaria, 1415, Sofia, Cherni Vrah Blvd., 230",
+    defaultRegistrationAddress: "Belarus / Russia — by appointment",
   },
   ru: {
     phoneLabel: "Номер телефона:",
@@ -63,7 +63,7 @@ const FOOTER_T = {
     workingHours: "Рабочее время",
     viberLabel: "Присоединяйтесь к нашей группе и получайте лучшие предложения:",
     socialLabel: "Социальные сети:",
-    copyright: "Все права защищены. БИБИ МАШИНЫ",
+    copyright: "Все права защищены. DM AUTO",
     conditions: "Общие условия",
     privacy: "Политика конфиденциальности",
     cookies: "Cookies",
@@ -73,7 +73,7 @@ const FOOTER_T = {
     defaultHours: "Пн - Пт, 10.00 - 19.00",
     evaxCredit: "/ Сайт создан на Eva-X /",
     registrationLabel: "Адрес регистрации:",
-    defaultRegistrationAddress: "Республика Болгария, 1415, София, бул. Черни Врых, 230",
+    defaultRegistrationAddress: "Беларусь / Россия — по записи",
   },
 };
 
@@ -107,16 +107,16 @@ const Footer1 = ({ className = "" }) => {
     //    list to keep the locale clean. Admin must set addresses_bg to override.
     if (langKey === "ru") {
       return [
-        "Болгария, София, Драгалевци, бул. Витоша, 230",
-        "Болгария, София, Бул. Болгария. № 81",
+        "Беларусь, Минск — по записи",
+        "Россия, Москва — по записи",
       ];
     }
     // 3) EN — use admin-set plain list if any, otherwise EN fallback.
     const list = (siteInfo?.footer?.contacts?.addresses || []).filter(Boolean);
     if (list.length) return list;
     return [
-      "Bulgaria, Sofia, Dragalevtsi, Vitosha Blvd. No. 230",
-      "Bulgaria, Sofia, Bulgaria Blvd., No. 81",
+      "Belarus, Minsk — by appointment",
+      "Russia, Moscow — by appointment",
     ];
   }, [siteInfo, lang]);
 
@@ -150,7 +150,7 @@ const Footer1 = ({ className = "" }) => {
     const localized = siteInfo?.footer?.contacts?.[`registration_address_${langKey}`];
     if (localized) return localized;
     if (langKey === "ru") {
-      return T.defaultRegistrationAddress || "Республика Болгария, 1415, г. София, бул. Черни Врых, 230";
+      return T.defaultRegistrationAddress || "Беларусь / Россия — по записи";
     }
     return siteInfo?.footer?.contacts?.registration_address || T.defaultRegistrationAddress;
   })();

@@ -29,12 +29,12 @@ const API = process.env.REACT_APP_BACKEND_URL || '';
 
 const FALLBACK_PHONES = ['+359 875 313 158', '+359 897 884 804'];
 const FALLBACK_ADDRESSES_EN = [
-  'Bulgaria, Sofia, Dragalevtsi, Vitosha Blvd. No. 230',
-  'Bulgaria, Sofia, Bulgaria Blvd., No. 81',
+  'Belarus, Minsk — by appointment',
+  'Russia, Moscow — by appointment',
 ];
 const FALLBACK_ADDRESSES_BG = [
-  'Болгария, София, Драгалевци, бул. Витоша, 230',
-  'Болгария, София, Бул. Болгария. № 81',
+  'Беларусь, Минск — по записи',
+  'Россия, Москва — по записи',
 ];
 
 /* Minimal `fmtLang` helper — identical to the homepage’s logic.  Accepts a
@@ -187,9 +187,9 @@ export default function MobileFooter({ lang: langProp }) {
           {(() => {
             const localized = siteInfo?.footer?.contacts?.[`registration_address_${langKey}`];
             if (localized) return localized;
-            if (langKey === 'ru') return 'Республика Болгария, 1415, г. София, бул. Черни Врых, 230';
+            if (langKey === 'ru') return 'Беларусь / Россия — по записи';
             return siteInfo?.footer?.contacts?.registration_address
-              || 'Republic of Bulgaria, 1415, Sofia, Cherni Vrah Blvd., 230';
+              || 'Belarus / Russia — by appointment';
           })()}
         </div>
       </div>

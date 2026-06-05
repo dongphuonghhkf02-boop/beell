@@ -14,7 +14,7 @@ const PLANS = [
     key: 'standard',
     num: 1,
     tag: 'Standard',
-    desc: 'Sourcing, inspection, bidding, purchase, and delivery to Bulgaria.',
+    desc: 'Sourcing, inspection, bidding, purchase, and delivery to Belarus or Russia.',
     accent: 'From there, you handle everything yourself.',
     popular: false,
   },

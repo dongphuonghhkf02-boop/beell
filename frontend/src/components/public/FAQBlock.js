@@ -10,12 +10,12 @@ const FAQS = [
   {
     q: 'Where do you ship to?',
     a:
-      'By default we deliver turnkey to Bulgaria (Sofia / Varna, registration included). We also organize delivery across the EU and to Ukraine / Moldova / Georgia on request.',
+      'By default we deliver turnkey to Belarus and Russia (Minsk / Moscow / regions, registration included). We also organize delivery across the EU and to Ukraine / Kazakhstan / Georgia on request.',
   },
   {
     q: 'How long will it take for my order to arrive?',
     a:
-      'From Germany: 1–3 weeks (auction win → MILD hub consolidation → road transport across Europe → customs → keys in Bulgaria). From neighbouring EU countries: 5–10 days. From the Alpine region: 1–2 weeks. You see every checkpoint live in your personal dashboard.',
+      'From Germany: 1–3 weeks (auction win → MILD hub consolidation → road transport across Europe → customs → keys in Belarus or Russia). From neighbouring EU countries: 5–10 days. From the Alpine region: 1–2 weeks. You see every checkpoint live in your personal dashboard.',
   },
   {
     q: 'How do I change or cancel my order?',

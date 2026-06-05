@@ -54,7 +54,7 @@ export default function DreamCarCTABlock() {
                   style={{ maxWidth: 420 }}
                 >
                   Fill out the application and we will find the best offer for you —
-                  turnkey to Bulgaria, no hidden fees.
+                  turnkey to Belarus / Russia, no hidden fees.
                 </p>
                 <Link
                   to="/contacts"

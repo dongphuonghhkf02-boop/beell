@@ -308,7 +308,7 @@ const BeforeAfterSection = () => {
                       <span className={styles.footerValue}>{c.finished_date || ""}</span>
                     </div>
                     <div className={styles.footerCell}>
-                      <span className={styles.footerLabel}>{lang === "ru" ? "Цена под ключ в Болгарии" : "Turnkey price in Bulgaria"}</span>
+                      <span className={styles.footerLabel}>{lang === "ru" ? "Цена под ключ (BY / RU)" : "Turnkey price (BY / RU)"}</span>
                       <span className={styles.footerValue}>{c.price || ""}</span>
                     </div>
                   </div>

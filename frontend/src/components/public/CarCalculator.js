@@ -32,8 +32,8 @@ const DEFAULTS = {
 };
 
 const FALLBACK_ORIGINS = [
-  { code: 'usa', name: 'Germany → Bulgaria' },
-  { code: 'korea', name: 'Europe → Bulgaria' },
+  { code: 'usa', name: 'Europe → Belarus' },
+  { code: 'korea', name: 'Europe → Russia' },
 ];
 
 const FALLBACK_VEHICLE_TYPES = [
@@ -481,7 +481,7 @@ export const CarCalculator = ({ vehicle, initialVin = '', initialPrice = null })
             <DottedRow label="Auction fees" value={fmt(auctionTotal, currency)} />
             <DottedRow label="Delivery & services" value={fmt(deliveryTotal, currency)} />
             <div className="flex items-baseline gap-3 py-[14px]">
-              <span className="text-[14px] md:text-[15px] text-[var(--text-primary)] whitespace-nowrap">Car in Bulgaria</span>
+              <span className="text-[14px] md:text-[15px] text-[var(--text-primary)] whitespace-nowrap">Car delivered (BY / RU)</span>
               <span
                 aria-hidden="true"
                 className="flex-1 self-end mb-[5px]"
@@ -524,7 +524,7 @@ export const CarCalculator = ({ vehicle, initialVin = '', initialPrice = null })
             <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-2 pr-3 border-r border-[var(--border-default)] h-6">
               <span
                 className="inline-block w-6 h-4 rounded-sm overflow-hidden"
-                aria-label="Bulgaria"
+                aria-label="Belarus / Russia"
                 style={{
                   background:
                     'linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 33.33%, #00966E 33.33%, #00966E 66.66%, #D62612 66.66%, #D62612 100%)',
@@ -565,7 +565,7 @@ export const CarCalculator = ({ vehicle, initialVin = '', initialPrice = null })
         {/* ==================== RIGHT COLUMN — BREAKDOWN ==================== */}
         <div className="flex flex-col">
           <div className="text-[12px] uppercase tracking-[0.2em] text-[var(--accent-brand)] mb-4">
-            [ {isKorea ? 'korea → romania → bulgaria' : 'turnkey breakdown'} ]
+            [ {isKorea ? 'europe → poland → russia' : 'turnkey breakdown'} ]
           </div>
           {breakdown.length === 0 ? (
             <div className="text-[14px] text-[var(--text-muted)] italic py-10">
@@ -580,7 +580,7 @@ export const CarCalculator = ({ vehicle, initialVin = '', initialPrice = null })
           {breakdown.length > 0 ? (
             <div className="mt-8 pt-6 border-t border-[var(--border-default)]">
               <DottedRow
-                label="Total (car in Bulgaria)"
+                label="Total (delivered BY / RU)"
                 value={fmt(total, currency)}
                 valueClass="text-[var(--accent-brand)] text-[18px] md:text-[20px]"
                 bold

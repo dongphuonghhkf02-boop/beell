@@ -146,7 +146,7 @@ export const CarRowCard = ({ v, idx = 0 }) => {
             className="btn-amber w-full xl:mt-2 min-w-[180px]"
             data-testid={`car-row-${idx}-cta`}
           >
-            Exact cost in Bulgaria
+            Exact cost to Belarus / Russia
           </Link>
         </div>
       </div>

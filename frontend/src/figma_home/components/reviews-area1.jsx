@@ -74,9 +74,9 @@ const FALLBACK_REVIEWS = [
     rating: 5,
     image_url: "",
     text_en:
-      "Stayed within budget and got a car I never thought I could afford in Bulgaria. The team kept me updated every step of the shipping — even sent photos from the port. Highly professional.",
+      "Stayed within budget and got a car I never thought I could afford locally. The team kept me updated every step of the shipping — even sent photos from the port. Highly professional.",
     text_ru:
-      "Мы уложились в бюджет, и я купил машину, которую, как я думал, я не смогу себе позволить в Болгарии. Я также получил фотографии из порта. Чрезвычайно профессионально.",
+      "Мы уложились в бюджет, и я купил машину, которую, как я думал, я не смогу себе позволить. Я также получил фотографии из порта. Чрезвычайно профессионально.",
   },
   {
     id: "fallback-5",

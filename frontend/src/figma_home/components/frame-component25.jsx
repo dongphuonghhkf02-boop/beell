@@ -11,16 +11,16 @@ const T = {
     ourServices: "our Services",
     import: "Import",
     importDesc:
-      "We help you find the right car based on your budget, style, and needs - handling the inspection, purchase, and delivery from Germany to Bulgaria.",
+      "We help you find the right car based on your budget, style, and needs - handling the inspection, purchase, and delivery from Europe to Belarus or Russia.",
     euAdaptation: "Adaptation to European Standards",
     euAdaptationDesc:
       "We adapt the vehicle to EU standards and ensure it’s ready for smooth registration.",
     registration: "Registration and Certification",
     registrationDesc:
-      "We handle full registration in Bulgaria, including KAT, documents, and transit plates - supporting you every step.",
+      "We handle full registration in Belarus or Russia, including all paperwork, documents, and transit plates - supporting you every step.",
     financing: "Financing",
     financingDesc:
-      "We connect you with TBI Bank and UniCredit Bulbank and guide you through the financing process.",
+      "We connect you with trusted partner banks and guide you through the financing process.",
     partsSourcing: "Parts Sourcing and Delivery",
     partsSourcingDesc:
       "We source and order quality parts from Germany and EU, helping you save without compromise.",
@@ -32,23 +32,23 @@ const T = {
       "We provide professional cleaning and restoration of both exterior and interior. We make your car look and feel like new.",
     homeDelivery: "Home Delivery",
     homeDeliveryDesc:
-      "We arrange delivery of your vehicle to any city in Bulgaria. You receive a ready-to-drive car right at your doorstep — no hassle, no extra trips.",
+      "We arrange delivery of your vehicle to any city in Belarus or Russia. You receive a ready-to-drive car right at your doorstep — no hassle, no extra trips.",
     findACar: "find a car",
   },
   ru: {
     ourServices: "наши услуги",
     import: "Импорт",
     importDesc:
-      "Мы помогаем вам найти подходящий автомобиль по вашему бюджету, стилю и потребностям - осуществляем осмотр, покупку и доставку из Германии в Болгарию.",
+      "Мы помогаем вам найти подходящий автомобиль по вашему бюджету, стилю и потребностям - осуществляем осмотр, покупку и доставку из Европы в Беларусь или Россию.",
     euAdaptation: "Адаптация к европейским стандартам",
     euAdaptationDesc:
       "Мы адаптируем автомобиль под стандарты ЕС и гарантируем готовность к беспроблемной регистрации.",
     registration: "Регистрация и сертификация",
     registrationDesc:
-      "Осуществляем полную регистрацию в Болгарии, включая ГИБДД, документы и транзитные номера – в вашем распоряжении на каждом этапе пути.",
+      "Осуществляем полную регистрацию в Беларуси или России, включая все документы и транзитные номера – в вашем распоряжении на каждом этапе пути.",
     financing: "Финансирование",
     financingDesc:
-      "Мы свяжем вас с TBI Bank и UniCredit Bulbank и проведем вас через процесс финансирования.",
+      "Мы свяжем вас с проверенными банками-партнёрами и проведем вас через процесс финансирования.",
     partsSourcing: "Поиск и доставка запчастей",
     partsSourcingDesc:
       "Мы поставляем и заказываем качественные детали из Германии и ЕС, помогая вам экономить без компромиссов.",
@@ -60,7 +60,7 @@ const T = {
       "Мы осуществляем профессиональную наружную и внутреннюю чистку и реставрацию. Мы заставим ваш автомобиль выглядеть и чувствовать себя как новый.",
     homeDelivery: "Доставка на дом",
     homeDeliveryDesc:
-      "Организуем доставку автомобиля в любой город Болгарии. Вы получаете готовый к эксплуатации автомобиль – никакой головной боли и лишних поездок.",
+      "Организуем доставку автомобиля в любой город Беларуси или России. Вы получаете готовый к эксплуатации автомобиль – никакой головной боли и лишних поездок.",
     findACar: "найти машину",
   },
 };

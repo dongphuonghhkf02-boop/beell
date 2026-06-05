@@ -37,8 +37,8 @@ export default function MobileMenu({
   onClose,
   phones = ['+359 875 313 158', '+359 897 884 804'],
   addresses = [
-    'Bulgaria, Sofia, Dragalevtsi, Vitosha Blvd. No. 230',
-    'Bulgaria, Sofia, Bulgaria Blvd., No. 81',
+    'Belarus, Minsk — by appointment',
+    'Russia, Moscow — by appointment',
   ],
   socials = {
     instagram: { enabled: true, url: 'https://instagram.com/' },

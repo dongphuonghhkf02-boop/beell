@@ -56,7 +56,7 @@ const FrameComponent19 = ({
                   <div className={styles.priceBackground} />
                   <div className={styles.priceDetails}>
                     <div className={styles.turnkeyPriceIn}>
-                      Turnkey price in Bulgaria
+                      Turnkey price (BY / RU)
                     </div>
                     <h3 className={styles.euro}>6,500 euro</h3>
                   </div>

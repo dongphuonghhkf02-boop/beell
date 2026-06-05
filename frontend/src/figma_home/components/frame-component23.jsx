@@ -60,10 +60,10 @@ const T = {
     card3Tag: "Turnkey",
     card3Title: "Keys in hand. Plate on.",
     card3Desc:
-      "Hands-off, end-to-end. Everything from card 2 plus customs clearance, Bulgarian registration, technical inspection and 30-day post-delivery support.",
+      "Hands-off, end-to-end. Everything from card 2 plus customs clearance, registration in Belarus or Russia, technical inspection and 30-day post-delivery support.",
     card3Features: [
       "Everything in Expert",
-      "BG registration + plates",
+      "Registration + local plates",
       "30-day after-care",
     ],
     card3Cta: "Walk up. Drive away.",
@@ -107,10 +107,10 @@ const T = {
     card3Tag: "Под ключ",
     card3Title: "Ключи в руке. Номера на бампере.",
     card3Desc:
-      "Полностью без вашего участия. Всё из «Эксперта» плюс таможенная очистка, регистрация в Болгарии, техосмотр и поддержка 30 дней после передачи.",
+      "Полностью без вашего участия. Всё из «Эксперта» плюс таможенная очистка, регистрация в Беларуси или России, техосмотр и поддержка 30 дней после передачи.",
     card3Features: [
       "Всё из «Эксперта»",
-      "Регистрация и BG-номера",
+      "Регистрация и местные номера",
       "Поддержка 30 дней",
     ],
     card3Cta: "Подходите — и сразу за руль.",
