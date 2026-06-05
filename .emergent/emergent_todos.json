@@ -1,0 +1,26 @@
+[
+  {
+    "content": "Backup existing .env files and clean /app",
+    "status": "completed"
+  },
+  {
+    "content": "Copy repo files into /app (preserving .env)",
+    "status": "completed"
+  },
+  {
+    "content": "Install backend Python dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Install frontend dependencies (yarn)",
+    "status": "completed"
+  },
+  {
+    "content": "Restart backend and frontend services",
+    "status": "completed"
+  },
+  {
+    "content": "Verify deployment via logs + preview URL",
+    "status": "completed"
+  }
+]
