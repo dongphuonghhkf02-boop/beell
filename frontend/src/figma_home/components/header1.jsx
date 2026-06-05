@@ -181,11 +181,6 @@ const Header1 = ({ className = "" }) => {
         </div>
 
         <div className={styles.utilityRight}>
-          <span className={styles.liveBadge} data-testid="utility-live-badge" aria-hidden="true">
-            <span className={styles.liveDot} />
-            <span>{lang === "ru" ? "Онлайн" : "Online now"}</span>
-          </span>
-          <span className={styles.utilityDivider} aria-hidden="true" />
           <a
             href={`mailto:${contactEmail}`}
             className={styles.utilityEmail}
